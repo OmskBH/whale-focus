@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>WhaleFocus</AssemblyName>
+    <RootNamespace>WhaleFocus</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.4.1</Version>
+    <FileVersion>1.4.1.0</FileVersion>
+    <AssemblyTitle>鲸鱼专注 · 悬浮提醒</AssemblyTitle>
+    <Product>鲸鱼专注</Product>
+    <Description>会提醒久坐、喝水和护眼的鲸鱼女仆桌面悬浮计时器</Description>
+    <Company>WhaleFocus</Company>
+    <Copyright>为桌面陪伴而作</Copyright>
+    <NeutralLanguage>zh-CN</NeutralLanguage>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WhaleFocus.Core\WhaleFocus.Core.csproj" />
+    <Resource Include="Assets\character.png" />
+    <Resource Include="Assets\app-icon.png" />
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\tray.ico" />
+    <Resource Include="Assets\sounds\*.wav" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,743 @@
+<Window x:Class="WhaleFocus.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="鲸鱼专注"
+        Width="404" Height="380"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="True" ShowActivated="False" WindowStartupLocation="Manual"
+        Icon="Assets/app.ico"
+        Topmost="True" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        FontFamily="{StaticResource UiFont}" Foreground="{StaticResource InkBrush}"
+        TextOptions.TextFormattingMode="Ideal">
+    <Window.Resources>
+        <Style TargetType="{x:Type ToolTip}">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="HasDropShadow" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ToolTip}">
+                        <Border Background="#F2243A70" CornerRadius="7" Padding="8,4">
+                            <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="HeaderIconButton" TargetType="{x:Type Button}">
+            <Setter Property="Width" Value="27" />
+            <Setter Property="Height" Value="27" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#7686A9" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}" CornerRadius="13.5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#ECF3FF" />
+                                <Setter Property="Foreground" Value="#3558AC" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#DDEAFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Background" Value="{StaticResource PrimaryGradient}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bg" CornerRadius="18" Background="{TemplateBinding Background}">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Direction="270"
+                                                  Opacity="0.22" Color="#3158C2" />
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.92" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.82" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.62" />
+                                <Setter TargetName="Bg" Property="Effect" Value="{x:Null}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryIconButton" TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="#EEF4FF" />
+            <Setter Property="Foreground" Value="#4867B0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#E2ECFF" />
+                                <Setter Property="Foreground" Value="#2F4FA6" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#D4E2FF" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.42" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SoftPillButton" TargetType="{x:Type Button}">
+            <Setter Property="Height" Value="27" />
+            <Setter Property="Background" Value="#EDF4FF" />
+            <Setter Property="Foreground" Value="#3D5DAB" />
+            <Setter Property="FontSize" Value="10.2" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#E1ECFF" />
+                                <Setter Property="Foreground" Value="#2F51A5" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#D3E2FF" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MinutesBoxStyle" TargetType="{x:Type TextBox}">
+            <Setter Property="Width" Value="42" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="{StaticResource NumberFont}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="#274278" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#CADBF5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CaretBrush" Value="#365AB1" />
+            <Setter Property="SelectionBrush" Value="#BCD5FF" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="2,0"
+                                          VerticalAlignment="Center" HorizontalAlignment="Stretch" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#96B5EC" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#6D97E6" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="VolumeSliderStyle" TargetType="{x:Type Slider}">
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Slider}">
+                        <Grid VerticalAlignment="Center" Height="26">
+                            <Border Height="6" CornerRadius="3" Background="#DCE8FA" />
+                            <Track x:Name="PART_Track" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="{x:Type RepeatButton}">
+                                                <Border Height="6" CornerRadius="3" Background="#5B83DF" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="{x:Type RepeatButton}">
+                                                <Border Height="26" Background="Transparent" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="16" Height="16">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="{x:Type Thumb}">
+                                                <Border x:Name="ThumbBd" Background="White" CornerRadius="8"
+                                                        BorderBrush="#4C76DB" BorderThickness="2">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect BlurRadius="4" ShadowDepth="1"
+                                                                          Direction="270" Opacity="0.22" Color="#3158C2" />
+                                                    </Border.Effect>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbBd" Property="BorderBrush" Value="#2F55C2" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="ThumbBd" Property="Background" Value="#E7F0FF" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="Root" MouseLeftButtonDown="DragSurface_MouseLeftButtonDown">
+        <Border x:Name="Card" Width="368" Height="344" CornerRadius="24"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                BorderThickness="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0.35,1">
+                    <GradientStop Color="#FFFFFFFF" Offset="0" />
+                    <GradientStop Color="#FFFAFCFF" Offset="0.5" />
+                    <GradientStop Color="#FFF2F7FF" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="28" ShadowDepth="6" Direction="270"
+                                  Opacity="0.24" Color="#10214C" />
+            </Border.Effect>
+
+            <Grid x:Name="DecorHost" ClipToBounds="True">
+                <Grid.Clip>
+                    <RectangleGeometry Rect="0,0,368,344" RadiusX="24" RadiusY="24" />
+                </Grid.Clip>
+
+                <!-- No IsHitTestVisible=False here: that would disable every button and row inside. -->
+                <Canvas Width="368" Height="344">
+                    <!-- Soft ambient washes behind the artwork -->
+                    <Ellipse Width="292" Height="292" Canvas.Left="-76" Canvas.Top="55">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                                <GradientStop Color="#385FC9F4" Offset="0" />
+                                <GradientStop Color="#1A7ACBF5" Offset="0.58" />
+                                <GradientStop Color="#005FC9F4" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse Width="220" Height="230" Canvas.Left="206" Canvas.Top="160">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                                <GradientStop Color="#2EFFD8E3" Offset="0" />
+                                <GradientStop Color="#14FFE4EC" Offset="0.6" />
+                                <GradientStop Color="#00FFE4EC" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse Width="175" Height="175" Canvas.Left="225" Canvas.Top="-74">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                                <GradientStop Color="#2E8CCEFF" Offset="0" />
+                                <GradientStop Color="#008CCEFF" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <!-- Tiny sparkles around the whale maid -->
+                    <Path x:Name="Sparkle1" Width="12" Height="12" Canvas.Left="21" Canvas.Top="96"
+                          Stretch="Uniform" Opacity="0.8" Fill="#8BD4FF"
+                          Data="M 0,-8 C 1.2,-2.4 2.4,-1.2 8,0 C 2.4,1.2 1.2,2.4 0,8 C -1.2,2.4 -2.4,1.2 -8,0 C -2.4,-1.2 -1.2,-2.4 0,-8 Z" />
+                    <Path x:Name="Sparkle2" Width="8" Height="8" Canvas.Left="204" Canvas.Top="73"
+                          Stretch="Uniform" Opacity="0.9" Fill="#FFD08A"
+                          Data="M 0,-8 C 1.2,-2.4 2.4,-1.2 8,0 C 2.4,1.2 1.2,2.4 0,8 C -1.2,2.4 -2.4,1.2 -8,0 C -2.4,-1.2 -1.2,-2.4 0,-8 Z" />
+                    <Path x:Name="Sparkle3" Width="9" Height="9" Canvas.Left="14" Canvas.Top="279"
+                          Stretch="Uniform" Opacity="0.72" Fill="#F3B6CC"
+                          Data="M 0,-8 C 1.2,-2.4 2.4,-1.2 8,0 C 2.4,1.2 1.2,2.4 0,8 C -1.2,2.4 -2.4,1.2 -8,0 C -2.4,-1.2 -1.2,-2.4 0,-8 Z" />
+                    <Path x:Name="Sparkle4" Width="7" Height="7" Canvas.Left="198" Canvas.Top="319"
+                          Stretch="Uniform" Opacity="0.66" Fill="#9DD9FA"
+                          Data="M 0,-8 C 1.2,-2.4 2.4,-1.2 8,0 C 2.4,1.2 1.2,2.4 0,8 C -1.2,2.4 -2.4,1.2 -8,0 C -2.4,-1.2 -1.2,-2.4 0,-8 Z" />
+
+                    <!-- Soft contact shadow below the shoes -->
+                    <Ellipse Width="174" Height="18" Canvas.Left="25" Canvas.Top="324"
+                             Fill="#3D35538D">
+                        <Ellipse.Effect>
+                            <BlurEffect Radius="11" />
+                        </Ellipse.Effect>
+                    </Ellipse>
+
+                    <!-- Character: outer layer floats, inner layer bounces on a reminder -->
+                    <Grid x:Name="CharacterHost" Width="214" Height="232" Canvas.Left="4" Canvas.Top="108">
+                        <Grid.RenderTransform>
+                            <TranslateTransform x:Name="FloatTransform" Y="0" />
+                        </Grid.RenderTransform>
+                        <Grid x:Name="CharacterBounceHost" RenderTransformOrigin="0.5,0.88">
+                            <Grid.RenderTransform>
+                                <TransformGroup>
+                                    <RotateTransform x:Name="BounceRotate" Angle="0" />
+                                    <TranslateTransform x:Name="BounceTranslate" Y="0" />
+                                </TransformGroup>
+                            </Grid.RenderTransform>
+                            <Image Source="Assets/character.png" Stretch="Uniform"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   SnapsToDevicePixels="True" />
+                        </Grid>
+                    </Grid>
+
+                    <!-- Speech bubble -->
+                    <Grid x:Name="BubbleHost" Width="200" Canvas.Left="18" Canvas.Top="42"
+                          Opacity="0" Visibility="Collapsed" IsHitTestVisible="False"
+                          RenderTransformOrigin="0.62,0.5">
+                        <Grid.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="BubbleScale" ScaleX="1" ScaleY="1" />
+                                <TranslateTransform x:Name="BubbleTranslate" Y="0" />
+                            </TransformGroup>
+                        </Grid.RenderTransform>
+                        <StackPanel>
+                            <Border Background="#FFFFFF" CornerRadius="15" Padding="10,7"
+                                    BorderBrush="#D1E3FF" BorderThickness="1.1">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="16" ShadowDepth="3" Direction="270"
+                                                      Opacity="0.15" Color="#233C7C" />
+                                </Border.Effect>
+                                <TextBlock x:Name="BubbleText" Text="眼睛累啦，看看远处休息一下吧～"
+                                           TextWrapping="Wrap" FontSize="11.5" FontWeight="SemiBold"
+                                           Foreground="#2C437D" LineHeight="18" />
+                            </Border>
+                            <Path Data="M 0,0 L 14,0 L 4.5,9 Z" Fill="#FFFFFF" Stroke="#D1E3FF"
+                                  StrokeThickness="1.1" HorizontalAlignment="Left" Margin="94,-1.3,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Brand -->
+                    <StackPanel Orientation="Horizontal" Canvas.Left="16" Canvas.Top="10" IsHitTestVisible="False">
+                        <Image Source="Assets/app-icon.png" Width="26" Height="26"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+                        <StackPanel Margin="6,0,0,0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="鲸鱼专注" FontSize="14.2" FontWeight="Bold" Foreground="#213667" />
+                                <Border x:Name="DemoBadge" Visibility="Collapsed" Background="#FFF0DD"
+                                        CornerRadius="6" Padding="5,1" Margin="5,2,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="演示" FontSize="8.6" FontWeight="SemiBold" Foreground="#B87522" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="WHALE FOCUS" FontSize="7.4" FontWeight="SemiBold"
+                                       Foreground="#96A3C0" Margin="0,0.5,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Header controls: 27px targets, closing the card edge at x=358 -->
+                    <Button x:Name="PinButton" Canvas.Right="126" Canvas.Top="10" Style="{StaticResource HeaderIconButton}"
+                            Click="PinButton_Click" ToolTip="取消置顶" AutomationProperties.Name="切换窗口置顶">
+                        <Path x:Name="PinIcon" Width="15" Height="15" Stretch="Uniform" Fill="Transparent"
+                              Data="M 12,16.5 V 22 M 8.2,2.8 H 15.8 L 14.8,9 L 18,12.7 H 6 L 9.2,9 Z"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                              StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                    </Button>
+                    <Button x:Name="SoundButton" Canvas.Right="97" Canvas.Top="10" Style="{StaticResource HeaderIconButton}"
+                            Click="SoundButton_Click" ToolTip="静音提醒音效与语音" AutomationProperties.Name="切换静音">
+                        <Path x:Name="SoundIcon" Width="16" Height="16" Stretch="Uniform" Fill="Transparent"
+                              Data="M 4,9 H 8 L 13,5 V 19 L 8,15 H 4 Z M 16.2,8.5 C 18.8,10 18.8,14 16.2,15.5 M 19.2,6 C 23.4,9 23.4,15 19.2,18"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                              StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                    </Button>
+                    <Button x:Name="SettingsButton" Canvas.Right="68" Canvas.Top="10" Style="{StaticResource HeaderIconButton}"
+                            Click="SettingsButton_Click" ToolTip="时间与声音设置" AutomationProperties.Name="打开时间与声音设置">
+                        <Path Width="15" Height="15" Stretch="Uniform"
+                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                              Data="M 19.14,12.94 A 7.07,7.07 0 0 0 19.19,12 A 7.07,7.07 0 0 0 19.14,11.06 L 21.17,9.48 A 0.5,0.5 0 0 0 21.29,8.84 L 19.37,5.52 A 0.5,0.5 0 0 0 18.76,5.3 L 16.37,6.3 A 7.3,7.3 0 0 0 14.75,5.36 L 14.39,2.82 A 0.5,0.5 0 0 0 13.9,2.4 L 10.1,2.4 A 0.5,0.5 0 0 0 9.61,2.82 L 9.25,5.36 A 7.3,7.3 0 0 0 7.63,6.3 L 5.24,5.3 A 0.5,0.5 0 0 0 4.63,5.52 L 2.71,8.84 A 0.5,0.5 0 0 0 2.83,9.48 L 4.86,11.06 A 7.07,7.07 0 0 0 4.86,12.94 L 2.83,14.52 A 0.5,0.5 0 0 0 2.71,15.16 L 4.63,18.48 A 0.5,0.5 0 0 0 5.24,18.7 L 7.63,17.7 A 7.3,7.3 0 0 0 9.25,18.64 L 9.61,21.18 A 0.5,0.5 0 0 0 10.1,21.6 L 13.9,21.6 A 0.5,0.5 0 0 0 14.39,21.18 L 14.75,18.64 A 7.3,7.3 0 0 0 16.37,17.7 L 18.76,18.7 A 0.5,0.5 0 0 0 19.37,18.48 L 21.29,15.16 A 0.5,0.5 0 0 0 21.17,14.52 Z M 12,15.5 A 3.5,3.5 0 1 1 15.5,12 A 3.5,3.5 0 0 1 12,15.5 Z" />
+                    </Button>
+                    <Button x:Name="MinimizeButton" Canvas.Right="39" Canvas.Top="10" Style="{StaticResource HeaderIconButton}"
+                            Click="MinimizeButton_Click" ToolTip="最小化到任务栏" AutomationProperties.Name="最小化到任务栏">
+                        <Path Width="15" Height="15" Stretch="Uniform"
+                              Data="M 5,12 H 19"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                              StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    </Button>
+                    <Button x:Name="CloseButton" Canvas.Right="10" Canvas.Top="10" Style="{StaticResource HeaderIconButton}"
+                            Click="CloseButton_Click" ToolTip="退出鲸鱼专注" AutomationProperties.Name="退出">
+                        <Path Width="14" Height="14" Stretch="Uniform"
+                              Data="M 6,6 L 18,18 M 18,6 L 6,18"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                              StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    </Button>
+
+                    <!-- Timer and controls -->
+                    <StackPanel Canvas.Left="224" Canvas.Top="43" Width="126">
+                        <Border x:Name="StatusPill" HorizontalAlignment="Left" Height="22" CornerRadius="11"
+                                Padding="8,0,9,0" Background="#EAF3FF">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse x:Name="StatusDot" Width="5.5" Height="5.5" Fill="#7DA8E8" />
+                                <TextBlock x:Name="StatusText" Text="准备开始" Margin="5,0,0,0" FontSize="10.6"
+                                           FontWeight="SemiBold" Foreground="#4A6AA8" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock x:Name="MainCountdown" Text="20:00" Margin="0,3,0,0"
+                                   FontFamily="{StaticResource NumberFont}" FontWeight="SemiBold"
+                                   FontSize="38" Foreground="#1E3468" Height="45"
+                                   LineHeight="45" LineStackingStrategy="BlockLineHeight" />
+                        <TextBlock x:Name="NextCaption" Text="距护眼提醒" Margin="1,-1,0,0"
+                                   FontSize="11.4" Foreground="#7485A9" Height="17"
+                                   TextTrimming="CharacterEllipsis" />
+
+                        <StackPanel Margin="0,7,0,0">
+                            <!-- Eye care -->
+                            <Border x:Name="EyeRow" Height="39" CornerRadius="12" Background="#F5F8FF"
+                                    BorderBrush="Transparent" BorderThickness="1" Padding="6,3,8,4" Margin="0,0,0,5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="24" />
+                                        <ColumnDefinition Width="6" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Border Grid.Row="0" Grid.Column="0" Width="24" Height="24" CornerRadius="8" VerticalAlignment="Center">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#7FDFF7" Offset="0" />
+                                                <GradientStop Color="#44B4E8" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Viewbox Width="15" Height="15">
+                                            <Path Data="M 2.2,12 C 4.8,7.3 8.2,5.2 12,5.2 C 15.8,5.2 19.2,7.3 21.8,12 C 19.2,16.7 15.8,18.8 12,18.8 C 8.2,18.8 4.8,16.7 2.2,12 Z M 12,9.2 A 2.8,2.8 0 1 1 11.99,9.2 Z"
+                                                  Stroke="White" StrokeThickness="2" Fill="Transparent"
+                                                  StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                        </Viewbox>
+                                    </Border>
+                                    <TextBlock Grid.Row="0" Grid.Column="2" Text="护眼" FontSize="12.2"
+                                               FontWeight="SemiBold" Foreground="#324875" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="EyeTime" Grid.Row="0" Grid.Column="3" Text="20:00" Margin="3,0,0,0"
+                                               FontFamily="{StaticResource NumberFont}" FontWeight="SemiBold"
+                                               FontSize="13.2" Foreground="#2C4271" VerticalAlignment="Center" />
+                                    <Border x:Name="EyeTrack" Grid.Row="1" Grid.ColumnSpan="4" Height="3" CornerRadius="1.5"
+                                            Background="#E4ECF8" Margin="0,3,0,0">
+                                        <Border x:Name="EyeProgress" Height="3" Width="0" CornerRadius="1.5" HorizontalAlignment="Left">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="#8BE0F6" Offset="0" />
+                                                    <GradientStop Color="#4EBCEB" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                        </Border>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- Sedentary -->
+                            <Border x:Name="SedentaryRow" Height="39" CornerRadius="12" Background="#F5F8FF"
+                                    BorderBrush="Transparent" BorderThickness="1" Padding="6,3,8,4" Margin="0,0,0,5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="24" />
+                                        <ColumnDefinition Width="6" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Border Grid.Row="0" Grid.Column="0" Width="24" Height="24" CornerRadius="8" VerticalAlignment="Center">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#BFAFFD" Offset="0" />
+                                                <GradientStop Color="#8B7BEA" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Viewbox Width="15" Height="15">
+                                            <Path Data="M 10.2,3.2 A 1.8,1.8 0 1 1 13.8,3.2 A 1.8,1.8 0 1 1 10.2,3.2 Z M 12,7 V 13.5 M 12,8 L 7.4,5.2 M 12,8 L 16.6,5.2 M 12,13.5 L 8.2,20.4 M 12,13.5 L 15.8,20.4"
+                                                  Stroke="White" StrokeThickness="2.1" Fill="Transparent"
+                                                  StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                        </Viewbox>
+                                    </Border>
+                                    <TextBlock Grid.Row="0" Grid.Column="2" Text="久坐" FontSize="12.2"
+                                               FontWeight="SemiBold" Foreground="#324875" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="SedentaryTime" Grid.Row="0" Grid.Column="3" Text="40:00" Margin="3,0,0,0"
+                                               FontFamily="{StaticResource NumberFont}" FontWeight="SemiBold"
+                                               FontSize="13.2" Foreground="#2C4271" VerticalAlignment="Center" />
+                                    <Border x:Name="SedentaryTrack" Grid.Row="1" Grid.ColumnSpan="4" Height="3" CornerRadius="1.5"
+                                            Background="#E9E7F8" Margin="0,3,0,0">
+                                        <Border x:Name="SedentaryProgress" Height="3" Width="0" CornerRadius="1.5" HorizontalAlignment="Left">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="#C5B8FF" Offset="0" />
+                                                    <GradientStop Color="#9180EF" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                        </Border>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- Hydration -->
+                            <Border x:Name="HydrationRow" Height="39" CornerRadius="12" Background="#F5F8FF"
+                                    BorderBrush="Transparent" BorderThickness="1" Padding="6,3,8,4">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="24" />
+                                        <ColumnDefinition Width="6" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Border Grid.Row="0" Grid.Column="0" Width="24" Height="24" CornerRadius="8" VerticalAlignment="Center">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#6BD8F7" Offset="0" />
+                                                <GradientStop Color="#2DAEDC" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Viewbox Width="15" Height="15">
+                                            <Path Data="M 12,2.8 C 9.5,6.8 5.8,10.8 5.8,14.7 C 5.8,18.2 8.5,20.8 12,20.8 C 15.5,20.8 18.2,18.2 18.2,14.7 C 18.2,10.8 14.5,6.8 12,2.8 Z M 9.1,14.5 C 9.1,16.2 10.1,17.3 11.7,17.6"
+                                                  Stroke="White" StrokeThickness="2" Fill="Transparent"
+                                                  StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                        </Viewbox>
+                                    </Border>
+                                    <TextBlock Grid.Row="0" Grid.Column="2" Text="喝水" FontSize="12.2"
+                                               FontWeight="SemiBold" Foreground="#324875" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="HydrationTime" Grid.Row="0" Grid.Column="3" Text="50:00" Margin="3,0,0,0"
+                                               FontFamily="{StaticResource NumberFont}" FontWeight="SemiBold"
+                                               FontSize="13.2" Foreground="#2C4271" VerticalAlignment="Center" />
+                                    <Border x:Name="HydrationTrack" Grid.Row="1" Grid.ColumnSpan="4" Height="3" CornerRadius="1.5"
+                                            Background="#E1F1F8" Margin="0,3,0,0">
+                                        <Border x:Name="HydrationProgress" Height="3" Width="0" CornerRadius="1.5" HorizontalAlignment="Left">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="#7CDCF6" Offset="0" />
+                                                    <GradientStop Color="#36B4E0" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                        </Border>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="32" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="MainButton" Grid.Column="0" Height="36" Style="{StaticResource PrimaryButtonStyle}"
+                                    Click="MainButton_Click" ToolTip="开始或暂停计时"
+                                    AutomationProperties.Name="开始或暂停计时">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <Path x:Name="MainButtonIcon" Width="9" Height="10" Stretch="Uniform" Fill="White"
+                                          Data="M 8,5.5 L 19,12 L 8,18.5 Z" />
+                                    <TextBlock x:Name="MainButtonText" Text="开始专注" Margin="5,0,0,1"
+                                               FontSize="12.3" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="ResetButton" Grid.Column="2" Width="32" Height="36"
+                                    Style="{StaticResource SecondaryIconButton}" Click="ResetButton_Click"
+                                    ToolTip="重置计时" AutomationProperties.Name="重置计时">
+                                <Path Width="16" Height="16" Stretch="Uniform" Fill="Transparent"
+                                      Data="M 3,12 A 9,9 0 1 0 12,3 A 9.75,9.75 0 0 0 5.26,5.74 L 3,8 M 3,3 V 8 H 8"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                      StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                            </Button>
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Margin="2,8,0,0">
+                            <Ellipse Width="4.5" Height="4.5" Fill="#9FB2D6" VerticalAlignment="Center" />
+                            <TextBlock x:Name="ElapsedText" Margin="5,0,0,0" Text="本次已专注 00:00"
+                                       FontSize="10.3" Foreground="#7B8AA9" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                </Canvas>
+
+                <!-- Settings sheet: covers the card while open so the main controls cannot be clicked through -->
+                <Grid x:Name="SettingsOverlay" Visibility="Collapsed" Panel.ZIndex="20">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0.4,1">
+                            <GradientStop Color="#FFFDFEFF" Offset="0" />
+                            <GradientStop Color="#FFF8FBFF" Offset="0.55" />
+                            <GradientStop Color="#FFF0F6FF" Offset="1" />
+                        </LinearGradientBrush>
+                    </Grid.Background>
+                    <Canvas Width="368" Height="344">
+                        <TextBlock Text="时间与声音" Canvas.Left="18" Canvas.Top="12" FontSize="15.2"
+                                   FontWeight="Bold" Foreground="#213667" />
+                        <Button x:Name="SettingsCloseButton" Canvas.Right="10" Canvas.Top="9"
+                                Style="{StaticResource HeaderIconButton}" Click="SettingsCloseButton_Click"
+                                ToolTip="关闭设置（不保存）" AutomationProperties.Name="关闭设置">
+                            <Path Width="14" Height="14" Stretch="Uniform"
+                                  Data="M 6,6 L 18,18 M 18,6 L 6,18"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                  StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Button>
+                        <Border Canvas.Left="18" Canvas.Top="42" Width="332" Height="1" Background="#E3ECFA" />
+
+                        <TextBlock Text="提醒间隔" Canvas.Left="18" Canvas.Top="50" FontSize="10.6"
+                                   FontWeight="SemiBold" Foreground="#47629D" />
+                        <TextBlock Text="1–600 分钟" Canvas.Left="258" Canvas.Top="52" Width="92"
+                                   TextAlignment="Right" FontSize="8.8" Foreground="#91A1BF" />
+
+                        <Grid Canvas.Left="18" Canvas.Top="70" Width="332">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="166" />
+                                <ColumnDefinition Width="166" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="29" />
+                                <RowDefinition Height="29" />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="护眼" Width="30" FontSize="11.2" FontWeight="SemiBold"
+                                           Foreground="#324875" VerticalAlignment="Center" />
+                                <TextBox x:Name="EyeMinutesBox" Style="{StaticResource MinutesBoxStyle}"
+                                         Text="20" MaxLength="3" ToolTip="护眼提醒间隔（分钟）" />
+                                <TextBlock Text="分钟" Margin="5,0,0,0" FontSize="9.3" Foreground="#7B8BA9"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="久坐" Width="30" FontSize="11.2" FontWeight="SemiBold"
+                                           Foreground="#324875" VerticalAlignment="Center" />
+                                <TextBox x:Name="SedentaryMinutesBox" Style="{StaticResource MinutesBoxStyle}"
+                                         Text="40" MaxLength="3" ToolTip="久坐提醒间隔（分钟）" />
+                                <TextBlock Text="分钟" Margin="5,0,0,0" FontSize="9.3" Foreground="#7B8BA9"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="喝水" Width="30" FontSize="11.2" FontWeight="SemiBold"
+                                           Foreground="#324875" VerticalAlignment="Center" />
+                                <TextBox x:Name="HydrationMinutesBox" Style="{StaticResource MinutesBoxStyle}"
+                                         Text="50" MaxLength="3" ToolTip="喝水提醒间隔（分钟）" />
+                                <TextBlock Text="分钟" Margin="5,0,0,0" FontSize="9.3" Foreground="#7B8BA9"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="休息" Width="30" FontSize="11.2" FontWeight="SemiBold"
+                                           Foreground="#324875" VerticalAlignment="Center" />
+                                <TextBox x:Name="RestMinutesBox" Style="{StaticResource MinutesBoxStyle}"
+                                         Text="1" MaxLength="3" ToolTip="提醒后休息时长（分钟）" />
+                                <TextBlock Text="分钟" Margin="5,0,0,0" FontSize="9.3" Foreground="#7B8BA9"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock x:Name="SettingsTimeHint" Canvas.Left="18" Canvas.Top="131" Width="332"
+                                   Height="15" FontSize="8.9" Foreground="#8A9AB8" TextTrimming="CharacterEllipsis"
+                                   Text="修改时间并保存后，本轮计时会按新间隔重新开始" />
+                        <Border Canvas.Left="18" Canvas.Top="150" Width="332" Height="1" Background="#E3ECFA" />
+
+                        <TextBlock Text="提醒声音" Canvas.Left="18" Canvas.Top="155" FontSize="10.6"
+                                   FontWeight="SemiBold" Foreground="#47629D" />
+
+                        <TextBlock Text="音量" Canvas.Left="18" Canvas.Top="178" FontSize="10.5"
+                                   Foreground="#324875" VerticalAlignment="Center" />
+                        <Slider x:Name="VolumeSlider" Canvas.Left="62" Canvas.Top="172" Width="222" Height="26"
+                                Style="{StaticResource VolumeSliderStyle}"
+                                Minimum="0" Maximum="100" Value="80" SmallChange="5" LargeChange="10"
+                                TickFrequency="5" ValueChanged="VolumeSlider_ValueChanged"
+                                ToolTip="调整提示音与语音的总音量" AutomationProperties.Name="提醒音量" />
+                        <TextBlock x:Name="VolumeValueText" Canvas.Left="288" Canvas.Top="178" Width="56"
+                                   TextAlignment="Right" FontSize="10.3" FontWeight="SemiBold" Foreground="#3D5DAB"
+                                   Text="80%" VerticalAlignment="Center" />
+
+                        <CheckBox x:Name="MuteCheckBox" Canvas.Left="18" Canvas.Top="199"
+                                  Content="静音（音效与语音）" FontSize="10.3" Foreground="#324875"
+                                  VerticalContentAlignment="Center" Click="MuteCheckBox_Click"
+                                  ToolTip="同时静音提示音和语音；右上角喇叭按钮与此开关同步" />
+
+                        <TextBlock Text="试听" Canvas.Left="18" Canvas.Top="232" FontSize="10.4"
+                                   Foreground="#324875" VerticalAlignment="Center" />
+                        <Button x:Name="AuditionEyeButton" Canvas.Left="58" Canvas.Top="227" Width="84"
+                                Style="{StaticResource SoftPillButton}" Click="AuditionEyeButton_Click"
+                                ToolTip="试听护眼提示音和“看远处，眨眨眼”">试听 护眼</Button>
+                        <Button x:Name="AuditionSedentaryButton" Canvas.Left="150" Canvas.Top="227" Width="84"
+                                Style="{StaticResource SoftPillButton}" Click="AuditionSedentaryButton_Click"
+                                ToolTip="试听久坐提示音和“起来走两步”">试听 久坐</Button>
+                        <Button x:Name="AuditionHydrationButton" Canvas.Left="242" Canvas.Top="227" Width="84"
+                                Style="{StaticResource SoftPillButton}" Click="AuditionHydrationButton_Click"
+                                ToolTip="试听喝水提示音和“喝点水吧”">试听 喝水</Button>
+
+                        <TextBlock x:Name="SettingsErrorText" Canvas.Left="18" Canvas.Top="262" Width="332"
+                                   Height="14" FontSize="9.0" Foreground="#C15E45" TextTrimming="CharacterEllipsis" />
+
+                        <Grid Canvas.Left="182" Canvas.Top="294" Width="168" Height="32">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="62" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="98" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="SettingsCancelButton" Grid.Column="0" Height="32"
+                                    Style="{StaticResource SoftPillButton}" Click="SettingsCancelButton_Click"
+                                    ToolTip="放弃本次修改并返回">取消</Button>
+                            <Button x:Name="SettingsSaveButton" Grid.Column="2" Height="32"
+                                    Style="{StaticResource PrimaryButtonStyle}" Click="SettingsSaveButton_Click"
+                                    ToolTip="保存时间、音量与静音设置">
+                                <TextBlock Text="保存并应用" FontSize="11.2" FontWeight="SemiBold" Foreground="White" />
+                            </Button>
+                        </Grid>
+                    </Canvas>
+                </Grid>
+
+                <!-- Hairline inner rim keeps the translucent card crisp -->
+                <Border IsHitTestVisible="False" CornerRadius="24" BorderBrush="#F0FFFFFF" BorderThickness="1" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
